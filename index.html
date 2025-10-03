@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus Tutorial - Complete Guide to Calculus 1, 2 & 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        'primary-dark': '#4845cc'
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .tutorial-box {
+            transition: all 0.3s ease;
+            border-left: 4px solid #5D5CDE;
+        }
+        .tutorial-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .tutorial-content.expanded {
+            max-height: 3000px;
+            transition: max-height 0.6s ease-in;
+        }
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        .quiz-option:hover {
+            transform: translateX(4px);
+        }
+        .quiz-option.correct {
+            background-color: #10b981;
+            color: white;
+        }
+        .quiz-option.incorrect {
+            background-color: #ef4444;
+            color: white;
+        }
+        .section-content {
+            display: none;
+        }
+        .section-content.active {
+            display: block;
+        }
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+        .math-formula {
+            font-size: 1.1em;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300">
+    <!-- Header -->
+    <header class="bg-primary dark:bg-primary-dark text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <h1 class="text-2xl md:text-3xl font-bold">📚 Calculus Mastery Tutorial</h1>
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm bg-white/20 px-3 py-1 rounded-full">
+                        <span id="progress-text">Progress: 0%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-2 bg-white/20 rounded-full h-2">
+                <div id="progress-bar" class="bg-white h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-gray-100 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-20 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center space-x-1 md:space-x-4 py-3">
+                <button onclick="showSection('calc1')" class="nav-btn px-3 md:px-6 py-2 text-sm md:text-base rounded-lg font-medium transition-colors bg-primary text-white">
+                    Calculus 1
+                </button>
+                <button onclick="showSection('calc2')" class="nav-btn px-3 md:px-6 py-2 text-sm md:text-base rounded-lg font-medium transition-colors text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
+                    Calculus 2
+                </button>
+                <button onclick="showSection('calc3')" class="nav-btn px-3 md:px-6 py-2 text-sm md:text-base rounded-lg font-medium transition-colors text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
+                    Calculus 3
+                </button>
+                <button onclick="showSection('quizzes')" class="nav-btn px-3 md:px-6 py-2 text-sm md:text-base rounded-lg font-medium transition-colors text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
+                    🧠 Quizzes
+                </button>
+                <button onclick="showSection('resources')" class="nav-btn px-3 md:px-6 py-2 text-sm md:text-base rounded-lg font-medium transition-colors text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700">
+                    Resources
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Calculus 1 Section -->
+        <section id="calc1" class="section-content active">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold text-primary mb-4">Calculus 1: Differential Calculus</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Master the fundamentals of limits, derivatives, and their applications. Build a solid foundation for advanced calculus concepts.
+                </p>
+            </div>
+
+            <!-- Limits Tutorial -->
+            <div class="tutorial-box bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between cursor-pointer" onclick="toggleTutorial('limits-tutorial')">
+                    <div class="flex items-center">
+                        <span class="text-3xl mr-4">📊</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">Limits</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Understanding the behavior of functions as variables approach specific values</p>
+                        </div>
+                    </div>
+                    <svg id="limits-tutorial-icon" class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                
+                <div id="limits-tutorial" class="tutorial-content mt-6">
+                    <div class="prose dark:prose-invert max-w-none">
+                        <h4 class="text-xl font-semibold mb-4">What is a Limit?</h4>
+                        <p class="mb-4">A limit describes the value that a function approaches as the input approaches some value. It's the foundation of all calculus concepts.</p>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Formal Definition:</h5>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg mb-4 text-center">
+                            <div class="math-formula">$$\lim_{x \to a} f(x) = L$$</div>
+                            <p class="text-sm mt-2">This means: "The limit of f(x) as x approaches a equals L"</p>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Types of Limits:</h5>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                                <h6 class="font-semibold">One-sided Limits:</h6>
+                                <div class="math-formula">$$\lim_{x \to a^+} f(x) \text{ (from right)}$$</div>
+                                <div class="math-formula">$$\lim_{x \to a^-} f(x) \text{ (from left)}$$</div>
+                            </div>
+                            <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
+                                <h6 class="font-semibold">Infinite Limits:</h6>
+                                <div class="math-formula">$$\lim_{x \to a} f(x) = \infty$$</div>
+                                <div class="math-formula">$$\lim_{x \to \infty} f(x) = L$$</div>
+                            </div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Limit Laws:</h5>
+                        <div class="space-y-3 mb-4">
+                            <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">
+                                <strong>Sum Rule:</strong>
+                                <div class="math-formula">$$\lim_{x \to a}[f(x) + g(x)] = \lim_{x \to a} f(x) + \lim_{x \to a} g(x)$$</div>
+                            </div>
+                            <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">
+                                <strong>Product Rule:</strong>
+                                <div class="math-formula">$$\lim_{x \to a}[f(x) \cdot g(x)] = \lim_{x \to a} f(x) \cdot \lim_{x \to a} g(x)$$</div>
+                            </div>
+                            <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">
+                                <strong>Quotient Rule:</strong>
+                                <div class="math-formula">$$\lim_{x \to a}\frac{f(x)}{g(x)} = \frac{\lim_{x \to a} f(x)}{\lim_{x \to a} g(x)} \text{ (if denominator ≠ 0)}$$</div>
+                            </div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Common Limit Examples:</h5>
+                        <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg mb-4">
+                            <p><strong>Example 1:</strong> Find $\lim_{x \to 2} (3x + 1)$</p>
+                            <p><strong>Solution:</strong> Simply substitute: $3(2) + 1 = 7$</p>
+                            <br>
+                            <p><strong>Example 2:</strong> Find $\lim_{x \to 0} \frac{\sin x}{x}$</p>
+                            <p><strong>Solution:</strong> This is a famous limit equal to 1</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Limits Quiz -->
+                    <div class="mt-8 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4">🧠 Limits Quiz</h4>
+                        <div id="limits-quiz">
+                            <div class="quiz-question mb-6">
+                                <p class="font-semibold mb-3">1. What is $\lim_{x \to 3} (2x + 5)$?</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">A) 8</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, true)">B) 11</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">C) 6</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">D) Does not exist</button>
+                                </div>
+                                <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                    <strong>Correct!</strong> Since this is a polynomial, we can substitute directly: $2(3) + 5 = 11$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Derivatives Tutorial -->
+            <div class="tutorial-box bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between cursor-pointer" onclick="toggleTutorial('derivatives-tutorial')">
+                    <div class="flex items-center">
+                        <span class="text-3xl mr-4">📈</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">Derivatives</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Rate of change and slope of tangent lines</p>
+                        </div>
+                    </div>
+                    <svg id="derivatives-tutorial-icon" class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                
+                <div id="derivatives-tutorial" class="tutorial-content mt-6">
+                    <div class="prose dark:prose-invert max-w-none">
+                        <h4 class="text-xl font-semibold mb-4">What is a Derivative?</h4>
+                        <p class="mb-4">A derivative measures how fast a function is changing at any given point. It's the slope of the tangent line to the curve.</p>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Definition:</h5>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg mb-4 text-center">
+                            <div class="math-formula">$$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$</div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Derivative Notation:</h5>
+                        <div class="grid md:grid-cols-3 gap-4 mb-4">
+                            <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg text-center">
+                                <div class="math-formula">$$f'(x)$$</div>
+                                <p class="text-sm">Lagrange notation</p>
+                            </div>
+                            <div class="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg text-center">
+                                <div class="math-formula">$$\frac{df}{dx}$$</div>
+                                <p class="text-sm">Leibniz notation</p>
+                            </div>
+                            <div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg text-center">
+                                <div class="math-formula">$$\frac{d}{dx}[f(x)]$$</div>
+                                <p class="text-sm">Operator notation</p>
+                            </div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Basic Derivative Rules:</h5>
+                        <div class="space-y-3 mb-4">
+                            <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">
+                                <strong>Power Rule:</strong>
+                                <div class="math-formula">$$\frac{d}{dx}[x^n] = nx^{n-1}$$</div>
+                            </div>
+                            <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">
+                                <strong>Constant Rule:</strong>
+                                <div class="math-formula">$$\frac{d}{dx}[c] = 0$$</div>
+                            </div>
+                            <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">
+                                <strong>Sum Rule:</strong>
+                                <div class="math-formula">$$\frac{d}{dx}[f(x) + g(x)] = f'(x) + g'(x)$$</div>
+                            </div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Common Derivatives:</h5>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div class="space-y-2">
+                                <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg">
+                                    <div class="math-formula">$$\frac{d}{dx}[e^x] = e^x$$</div>
+                                </div>
+                                <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg">
+                                    <div class="math-formula">$$\frac{d}{dx}[\ln x] = \frac{1}{x}$$</div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg">
+                                    <div class="math-formula">$$\frac{d}{dx}[\sin x] = \cos x$$</div>
+                                </div>
+                                <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg">
+                                    <div class="math-formula">$$\frac{d}{dx}[\cos x] = -\sin x$$</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Advanced Rules:</h5>
+                        <div class="space-y-3 mb-4">
+                            <div class="bg-red-50 dark:bg-red-900/20 p-3 rounded-lg">
+                                <strong>Product Rule:</strong>
+                                <div class="math-formula">$$\frac{d}{dx}[f(x)g(x)] = f'(x)g(x) + f(x)g'(x)$$</div>
+                            </div>
+                            <div class="bg-red-50 dark:bg-red-900/20 p-3 rounded-lg">
+                                <strong>Quotient Rule:</strong>
+                                <div class="math-formula">$$\frac{d}{dx}\left[\frac{f(x)}{g(x)}\right] = \frac{f'(x)g(x) - f(x)g'(x)}{[g(x)]^2}$$</div>
+                            </div>
+                            <div class="bg-red-50 dark:bg-red-900/20 p-3 rounded-lg">
+                                <strong>Chain Rule:</strong>
+                                <div class="math-formula">$$\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)$$</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Derivatives Quiz -->
+                    <div class="mt-8 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4">🧠 Derivatives Quiz</h4>
+                        <div id="derivatives-quiz">
+                            <div class="quiz-question mb-6">
+                                <p class="font-semibold mb-3">1. What is the derivative of $f(x) = x^3$?</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">A) $x^2$</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, true)">B) $3x^2$</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">C) $3x^3$</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">D) $\frac{x^4}{4}$</button>
+                                </div>
+                                <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                    <strong>Correct!</strong> Using the power rule: $\frac{d}{dx}[x^3] = 3x^{3-1} = 3x^2$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications Tutorial -->
+            <div class="tutorial-box bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between cursor-pointer" onclick="toggleTutorial('applications-tutorial')">
+                    <div class="flex items-center">
+                        <span class="text-3xl mr-4">🔧</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">Applications of Derivatives</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Optimization, related rates, and curve sketching</p>
+                        </div>
+                    </div>
+                    <svg id="applications-tutorial-icon" class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                
+                <div id="applications-tutorial" class="tutorial-content mt-6">
+                    <div class="prose dark:prose-invert max-w-none">
+                        <h4 class="text-xl font-semibold mb-4">Real-World Applications</h4>
+                        
+                        <h5 class="text-lg font-semibold mb-3">1. Optimization Problems</h5>
+                        <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2"><strong>Steps to solve optimization problems:</strong></p>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li>Identify what you want to maximize/minimize</li>
+                                <li>Set up the function to optimize</li>
+                                <li>Find the derivative</li>
+                                <li>Set derivative equal to zero</li>
+                                <li>Solve for critical points</li>
+                                <li>Test endpoints and critical points</li>
+                            </ol>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">2. Related Rates</h5>
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2"><strong>Example:</strong> A balloon is being inflated. If the radius increases at 2 cm/s, how fast is the volume changing when r = 5 cm?</p>
+                            <div class="math-formula">$$V = \frac{4}{3}\pi r^3$$</div>
+                            <div class="math-formula">$$\frac{dV}{dt} = 4\pi r^2 \frac{dr}{dt}$$</div>
+                            <p class="mt-2">When r = 5 and dr/dt = 2: $\frac{dV}{dt} = 4\pi(25)(2) = 200\pi$ cm³/s</p>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">3. Curve Sketching</h5>
+                        <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2"><strong>Steps for curve sketching:</strong></p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Find domain and range</li>
+                                <li>Find intercepts</li>
+                                <li>Find asymptotes</li>
+                                <li>Find critical points (f'(x) = 0)</li>
+                                <li>Find inflection points (f''(x) = 0)</li>
+                                <li>Determine intervals of increase/decrease</li>
+                                <li>Determine concavity</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Applications Quiz -->
+                    <div class="mt-8 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4">🧠 Applications Quiz</h4>
+                        <div id="applications-quiz">
+                            <div class="quiz-question mb-6">
+                                <p class="font-semibold mb-3">1. To find the maximum or minimum of a function, you need to:</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, true)">A) Set the derivative equal to zero</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">B) Set the function equal to zero</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">C) Find the y-intercept</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">D) Find the domain</button>
+                                </div>
+                                <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                    <strong>Correct!</strong> Critical points occur where f'(x) = 0 or f'(x) is undefined. These are potential locations for maxima and minima.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculus 2 Section -->
+        <section id="calc2" class="section-content">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold text-primary mb-4">Calculus 2: Integral Calculus</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Explore advanced integration techniques, sequences, series, and applications of integration.
+                </p>
+            </div>
+
+            <!-- Integration Techniques Tutorial -->
+            <div class="tutorial-box bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between cursor-pointer" onclick="toggleTutorial('integration-tutorial')">
+                    <div class="flex items-center">
+                        <span class="text-3xl mr-4">∫</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">Integration Techniques</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Advanced methods for finding antiderivatives</p>
+                        </div>
+                    </div>
+                    <svg id="integration-tutorial-icon" class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                
+                <div id="integration-tutorial" class="tutorial-content mt-6">
+                    <div class="prose dark:prose-invert max-w-none">
+                        <h4 class="text-xl font-semibold mb-4">Integration Methods</h4>
+                        
+                        <h5 class="text-lg font-semibold mb-3">1. U-Substitution</h5>
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2"><strong>When to use:</strong> When you see a function and its derivative</p>
+                            <div class="math-formula">$$\int f(g(x))g'(x)\,dx = \int f(u)\,du \text{ where } u = g(x)$$</div>
+                            <p class="mt-2"><strong>Example:</strong> $\int 2x\cos(x^2)\,dx$</p>
+                            <p>Let $u = x^2$, then $du = 2x\,dx$</p>
+                            <div class="math-formula">$$\int \cos(u)\,du = \sin(u) + C = \sin(x^2) + C$$</div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">2. Integration by Parts</h5>
+                        <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2"><strong>Formula:</strong></p>
+                            <div class="math-formula">$$\int u\,dv = uv - \int v\,du$$</div>
+                            <p class="mt-2"><strong>LIATE Rule for choosing u:</strong></p>
+                            <ul class="list-disc list-inside mt-2">
+                                <li><strong>L</strong>ogarithmic functions</li>
+                                <li><strong>I</strong>nverse trig functions</li>
+                                <li><strong>A</strong>lgebraic functions</li>
+                                <li><strong>T</strong>rigonometric functions</li>
+                                <li><strong>E</strong>xponential functions</li>
+                            </ul>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">3. Trigonometric Integrals</h5>
+                        <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2"><strong>Common patterns:</strong></p>
+                            <div class="space-y-2">
+                                <div class="math-formula">$$\int \sin^2 x\,dx = \frac{x}{2} - \frac{\sin(2x)}{4} + C$$</div>
+                                <div class="math-formula">$$\int \cos^2 x\,dx = \frac{x}{2} + \frac{\sin(2x)}{4} + C$$</div>
+                            </div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">4. Partial Fractions</h5>
+                        <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2"><strong>For rational functions where degree of numerator < degree of denominator</strong></p>
+                            <p class="mb-2">Example: $\frac{1}{x(x-1)} = \frac{A}{x} + \frac{B}{x-1}$</p>
+                            <p>Solve for A and B, then integrate each fraction separately.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Integration Quiz -->
+                    <div class="mt-8 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4">🧠 Integration Quiz</h4>
+                        <div id="integration-quiz">
+                            <div class="quiz-question mb-6">
+                                <p class="font-semibold mb-3">1. Which method would you use for $\int x e^x dx$?</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">A) U-substitution</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, true)">B) Integration by parts</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">C) Partial fractions</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">D) Direct integration</button>
+                                </div>
+                                <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                    <strong>Correct!</strong> This requires integration by parts. Let u = x (algebraic) and dv = e^x dx (exponential), following the LIATE rule.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Series Tutorial -->
+            <div class="tutorial-box bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between cursor-pointer" onclick="toggleTutorial('series-tutorial')">
+                    <div class="flex items-center">
+                        <span class="text-3xl mr-4">∑</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">Sequences & Series</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Infinite sequences, series convergence, and power series</p>
+                        </div>
+                    </div>
+                    <svg id="series-tutorial-icon" class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                
+                <div id="series-tutorial" class="tutorial-content mt-6">
+                    <div class="prose dark:prose-invert max-w-none">
+                        <h4 class="text-xl font-semibold mb-4">Sequences and Series</h4>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Sequences</h5>
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2">A sequence is an ordered list of numbers: $a_1, a_2, a_3, ...$</p>
+                            <div class="math-formula">$$\lim_{n \to \infty} a_n = L \text{ (if it exists)}$$</div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Series</h5>
+                        <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2">A series is the sum of terms in a sequence:</p>
+                            <div class="math-formula">$$\sum_{n=1}^{\infty} a_n = a_1 + a_2 + a_3 + ...$$</div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Convergence Tests</h5>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg">
+                                <strong>Ratio Test:</strong>
+                                <div class="math-formula">$$\lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right| = L$$</div>
+                                <p class="text-sm">If L < 1: converges<br>If L > 1: diverges<br>If L = 1: inconclusive</p>
+                            </div>
+                            <div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg">
+                                <strong>Root Test:</strong>
+                                <div class="math-formula">$$\lim_{n \to \infty} \sqrt[n]{|a_n|} = L$$</div>
+                                <p class="text-sm">If L < 1: converges<br>If L > 1: diverges<br>If L = 1: inconclusive</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Series Quiz -->
+                    <div class="mt-8 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4">🧠 Series Quiz</h4>
+                        <div id="series-quiz">
+                            <div class="quiz-question mb-6">
+                                <p class="font-semibold mb-3">1. The geometric series $\sum_{n=0}^{\infty} r^n$ converges when:</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, true)">A) |r| < 1</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">B) |r| > 1</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">C) r = 1</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">D) Always converges</button>
+                                </div>
+                                <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                    <strong>Correct!</strong> A geometric series converges when the absolute value of the common ratio is less than 1, and its sum is $\frac{1}{1-r}$.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculus 3 Section -->
+        <section id="calc3" class="section-content">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold text-primary mb-4">Calculus 3: Multivariable Calculus</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Extend calculus concepts to functions of multiple variables and vector fields.
+                </p>
+            </div>
+
+            <!-- Partial Derivatives Tutorial -->
+            <div class="tutorial-box bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between cursor-pointer" onclick="toggleTutorial('partial-tutorial')">
+                    <div class="flex items-center">
+                        <span class="text-3xl mr-4">∂</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">Partial Derivatives</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Derivatives of multivariable functions</p>
+                        </div>
+                    </div>
+                    <svg id="partial-tutorial-icon" class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                
+                <div id="partial-tutorial" class="tutorial-content mt-6">
+                    <div class="prose dark:prose-invert max-w-none">
+                        <h4 class="text-xl font-semibold mb-4">Multivariable Functions</h4>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Functions of Two Variables</h5>
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg mb-4">
+                            <div class="math-formula">$$z = f(x,y)$$</div>
+                            <p class="mt-2">Example: $f(x,y) = x^2 + y^2$ represents a paraboloid</p>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Partial Derivatives</h5>
+                        <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2">Partial derivative with respect to x (treat y as constant):</p>
+                            <div class="math-formula">$$\frac{\partial f}{\partial x} = f_x$$</div>
+                            <p class="mb-2">Partial derivative with respect to y (treat x as constant):</p>
+                            <div class="math-formula">$$\frac{\partial f}{\partial y} = f_y$$</div>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">The Gradient</h5>
+                        <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg mb-4">
+                            <div class="math-formula">$$\nabla f = \left\langle \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y} \right\rangle$$</div>
+                            <p class="mt-2">The gradient points in the direction of steepest increase</p>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Chain Rule for Multivariable Functions</h5>
+                        <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2">If z = f(x,y) where x = g(t) and y = h(t):</p>
+                            <div class="math-formula">$$\frac{dz}{dt} = \frac{\partial f}{\partial x}\frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt}$$</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Partial Derivatives Quiz -->
+                    <div class="mt-8 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4">🧠 Partial Derivatives Quiz</h4>
+                        <div id="partial-quiz">
+                            <div class="quiz-question mb-6">
+                                <p class="font-semibold mb-3">1. What is $\frac{\partial}{\partial x}(x^2y + 3y^2)$?</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, true)">A) $2xy$</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">B) $x^2 + 6y$</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">C) $2xy + 6y$</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">D) $2x + 3y^2$</button>
+                                </div>
+                                <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                    <strong>Correct!</strong> When taking the partial derivative with respect to x, treat y as a constant: $\frac{\partial}{\partial x}(x^2y) = 2xy$ and $\frac{\partial}{\partial x}(3y^2) = 0$.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multiple Integrals Tutorial -->
+            <div class="tutorial-box bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700">
+                <div class="flex items-center justify-between cursor-pointer" onclick="toggleTutorial('multiple-integrals-tutorial')">
+                    <div class="flex items-center">
+                        <span class="text-3xl mr-4">∬</span>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary">Multiple Integrals</h3>
+                            <p class="text-gray-600 dark:text-gray-300">Double and triple integrals for volume and more</p>
+                        </div>
+                    </div>
+                    <svg id="multiple-integrals-tutorial-icon" class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                
+                <div id="multiple-integrals-tutorial" class="tutorial-content mt-6">
+                    <div class="prose dark:prose-invert max-w-none">
+                        <h4 class="text-xl font-semibold mb-4">Integration in Multiple Dimensions</h4>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Double Integrals</h5>
+                        <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg mb-4">
+                            <div class="math-formula">$$\iint_R f(x,y) \, dA = \int_a^b \int_c^d f(x,y) \, dy \, dx$$</div>
+                            <p class="mt-2">Used to find volume under a surface z = f(x,y)</p>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Triple Integrals</h5>
+                        <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg mb-4">
+                            <div class="math-formula">$$\iiint_E f(x,y,z) \, dV = \int_a^b \int_c^d \int_e^f f(x,y,z) \, dz \, dy \, dx$$</div>
+                            <p class="mt-2">Used for mass, center of mass, and other 3D applications</p>
+                        </div>
+                        
+                        <h5 class="text-lg font-semibold mb-3">Change of Variables</h5>
+                        <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg mb-4">
+                            <p class="mb-2"><strong>Polar Coordinates:</strong></p>
+                            <div class="math-formula">$$\iint_R f(x,y) \, dA = \iint_S f(r\cos\theta, r\sin\theta) \, r \, dr \, d\theta$$</div>
+                            <p class="mt-2">Note the extra factor of r (the Jacobian)</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Multiple Integrals Quiz -->
+                    <div class="mt-8 bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4">🧠 Multiple Integrals Quiz</h4>
+                        <div id="multiple-integrals-quiz">
+                            <div class="quiz-question mb-6">
+                                <p class="font-semibold mb-3">1. When converting to polar coordinates, what extra factor appears?</p>
+                                <div class="space-y-2">
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">A) θ</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, true)">B) r</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">C) r²</button>
+                                    <button class="quiz-option w-full text-left p-3 bg-white dark:bg-gray-600 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-500" onclick="selectAnswer(this, false)">D) No extra factor</button>
+                                </div>
+                                <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                    <strong>Correct!</strong> The Jacobian for polar coordinates is r, so dA = dx dy becomes r dr dθ.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quizzes Section -->
+        <section id="quizzes" class="section-content">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold text-primary mb-4">🧠 Comprehensive Quizzes</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Test your knowledge with detailed quizzes for each calculus topic. Track your progress and identify areas for improvement.
+                </p>
+            </div>
+
+            <!-- Quiz Navigation -->
+            <div class="flex flex-wrap justify-center space-x-2 md:space-x-4 mb-8">
+                <button onclick="showQuiz('calc1-quiz')" class="quiz-nav-btn px-4 py-2 rounded-lg font-medium transition-colors bg-primary text-white mb-2">
+                    Calculus 1 Quiz
+                </button>
+                <button onclick="showQuiz('calc2-quiz')" class="quiz-nav-btn px-4 py-2 rounded-lg font-medium transition-colors text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 mb-2">
+                    Calculus 2 Quiz
+                </button>
+                <button onclick="showQuiz('calc3-quiz')" class="quiz-nav-btn px-4 py-2 rounded-lg font-medium transition-colors text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 mb-2">
+                    Calculus 3 Quiz
+                </button>
+            </div>
+
+            <!-- Calculus 1 Quiz -->
+            <div id="calc1-quiz" class="quiz-section active">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-primary">Calculus 1: Limits & Derivatives Quiz</h3>
+                        <div class="bg-gray-100 dark:bg-gray-700 px-4 py-2 rounded-lg">
+                            <span class="text-sm font-medium">Score: <span id="calc1-score">0/10</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <!-- Question 1 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">1. What is $\lim_{x \to 2} (3x + 5)$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">A) 8</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc1')">B) 11</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">C) 6</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">D) Does not exist</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> Since this is a polynomial, we can substitute directly: $3(2) + 5 = 6 + 5 = 11$
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">2. What is the derivative of $f(x) = x^4$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">A) $x^3$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc1')">B) $4x^3$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">C) $4x^4$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">D) $\frac{x^5}{5}$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> Using the power rule: $\frac{d}{dx}[x^4] = 4x^{4-1} = 4x^3$
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">3. Which rule would you use to find the derivative of $f(x) = x^2 \sin x$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc1')">A) Product rule</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">B) Chain rule</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">C) Quotient rule</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">D) Power rule only</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> Since we have a product of two functions ($x^2$ and $\sin x$), we use the product rule: $(fg)' = f'g + fg'$
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">4. What is $\lim_{x \to 0} \frac{\sin x}{x}$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">A) 0</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc1')">B) 1</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">C) ∞</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">D) Does not exist</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> This is a famous limit in calculus that equals 1. It's fundamental for deriving the derivative of $\sin x$.
+                            </div>
+                        </div>
+
+                        <!-- Question 5 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">5. The derivative of $\ln x$ is:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">A) $\ln x$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc1')">B) $\frac{1}{x}$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">C) $x$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">D) $e^x$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> The derivative of the natural logarithm is $\frac{d}{dx}[\ln x] = \frac{1}{x}$
+                            </div>
+                        </div>
+
+                        <!-- Question 6 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">6. Critical points occur when:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc1')">A) $f'(x) = 0$ or $f'(x)$ is undefined</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">B) $f(x) = 0$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">C) $f''(x) = 0$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">D) $x = 0$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> Critical points are where the derivative equals zero or is undefined. These are potential locations for local maxima and minima.
+                            </div>
+                        </div>
+
+                        <!-- Question 7 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">7. Using the chain rule, what is the derivative of $f(x) = (2x + 1)^3$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">A) $3(2x + 1)^2$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc1')">B) $6(2x + 1)^2$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">C) $6(2x + 1)^3$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">D) $(2x + 1)^2$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> Using the chain rule: $\frac{d}{dx}[(2x+1)^3] = 3(2x+1)^2 \cdot \frac{d}{dx}[2x+1] = 3(2x+1)^2 \cdot 2 = 6(2x+1)^2$
+                            </div>
+                        </div>
+
+                        <!-- Question 8 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">8. What is $\lim_{x \to \infty} \frac{2x + 1}{x + 3}$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">A) 0</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">B) 1</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc1')">C) 2</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">D) ∞</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> For rational functions at infinity, the limit equals the ratio of leading coefficients: $\frac{2}{1} = 2$
+                            </div>
+                        </div>
+
+                        <!-- Question 9 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">9. The second derivative test states that if $f''(c) > 0$ at a critical point, then:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc1')">A) $f$ has a local minimum at $c$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">B) $f$ has a local maximum at $c$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">C) $f$ has an inflection point at $c$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">D) The test is inconclusive</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> If $f''(c) > 0$, the function is concave up at $c$, indicating a local minimum.
+                            </div>
+                        </div>
+
+                        <!-- Question 10 -->
+                        <div class="quiz-question pb-6">
+                            <p class="font-semibold mb-3 text-lg">10. What is the derivative of $f(x) = e^{2x}$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">A) $e^{2x}$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc1')">B) $2e^{2x}$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">C) $2xe^{2x}$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc1')">D) $\frac{e^{2x}}{2}$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> Using the chain rule: $\frac{d}{dx}[e^{2x}] = e^{2x} \cdot \frac{d}{dx}[2x] = e^{2x} \cdot 2 = 2e^{2x}$
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-600">
+                        <button onclick="resetQuiz('calc1')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                            Reset Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculus 2 Quiz -->
+            <div id="calc2-quiz" class="quiz-section hidden">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-primary">Calculus 2: Integration & Series Quiz</h3>
+                        <div class="bg-gray-100 dark:bg-gray-700 px-4 py-2 rounded-lg">
+                            <span class="text-sm font-medium">Score: <span id="calc2-score">0/10</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <!-- Question 1 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">1. Which integration method is best for $\int x e^x dx$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">A) U-substitution</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc2')">B) Integration by parts</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">C) Partial fractions</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">D) Trigonometric substitution</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> Integration by parts is needed. Using LIATE, let $u = x$ and $dv = e^x dx$.
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">2. The geometric series $\sum_{n=0}^{\infty} r^n$ converges when:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc2')">A) $|r| < 1$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">B) $|r| > 1$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">C) $r = 1$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">D) Always converges</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> A geometric series converges when $|r| < 1$ and its sum is $\frac{1}{1-r}$.
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">3. What is $\int \frac{1}{x^2 + 1} dx$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">A) $\ln|x^2 + 1| + C$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc2')">B) $\arctan(x) + C$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">C) $\frac{x^3}{3} + x + C$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">D) $\arcsin(x) + C$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> This is a standard integral form: $\int \frac{1}{x^2 + 1} dx = \arctan(x) + C$
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">4. For partial fractions, $\frac{3x + 1}{(x-1)(x+2)} = \frac{A}{x-1} + \frac{B}{x+2}$. What is A?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">A) 1</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc2')">B) $\frac{4}{3}$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">C) 2</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">D) $\frac{1}{3}$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> Setting $x = 1$: $3(1) + 1 = A(1 + 2) \Rightarrow 4 = 3A \Rightarrow A = \frac{4}{3}$
+                            </div>
+                        </div>
+
+                        <!-- Question 5 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">5. The ratio test for $\sum a_n$ gives convergence when $\lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right|$ is:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc2')">A) Less than 1</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">B) Greater than 1</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">C) Equal to 1</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">D) Equal to 0</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> The ratio test states: if $L < 1$, the series converges; if $L > 1$, it diverges; if $L = 1$, the test is inconclusive.
+                            </div>
+                        </div>
+
+                        <!-- Question 6 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">6. What substitution would you use for $\int 2x \cos(x^2) dx$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">A) $u = x$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc2')">B) $u = x^2$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">C) $u = \cos(x^2)$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">D) $u = 2x$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> With $u = x^2$, we get $du = 2x \, dx$, which matches our integrand perfectly.
+                            </div>
+                        </div>
+
+                        <!-- Question 7 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">7. The power series $\sum_{n=0}^{\infty} \frac{x^n}{n!}$ represents:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">A) $\sin x$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">B) $\cos x$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc2')">C) $e^x$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">D) $\ln(1+x)$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> This is the Taylor series for $e^x$: $e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + ...$
+                            </div>
+                        </div>
+
+                        <!-- Question 8 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">8. What is $\int \sin^2 x \, dx$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">A) $-\cos^2 x + C$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc2')">B) $\frac{x}{2} - \frac{\sin(2x)}{4} + C$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">C) $\frac{\sin^3 x}{3} + C$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">D) $2\sin x \cos x + C$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> Using the identity $\sin^2 x = \frac{1 - \cos(2x)}{2}$, we get $\int \sin^2 x \, dx = \frac{x}{2} - \frac{\sin(2x)}{4} + C$
+                            </div>
+                        </div>
+
+                        <!-- Question 9 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">9. The alternating series test requires that the terms $a_n$:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">A) Are positive and increasing</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc2')">B) Are decreasing and approach 0</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">C) Are all equal</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">D) Approach infinity</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> For an alternating series $\sum (-1)^n a_n$, the series converges if $a_n$ is decreasing and $\lim_{n \to \infty} a_n = 0$.
+                            </div>
+                        </div>
+
+                        <!-- Question 10 -->
+                        <div class="quiz-question pb-6">
+                            <p class="font-semibold mb-3 text-lg">10. What is the interval of convergence for $\sum_{n=1}^{\infty} \frac{x^n}{n}$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">A) $(-1, 1)$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc2')">B) $(-1, 1]$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">C) $[-1, 1]$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc2')">D) $(-\infty, \infty)$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> The radius of convergence is 1. At $x = -1$: $\sum \frac{(-1)^n}{n}$ converges (alternating harmonic). At $x = 1$: $\sum \frac{1}{n}$ diverges (harmonic). So the interval is $(-1, 1]$.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-600">
+                        <button onclick="resetQuiz('calc2')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                            Reset Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculus 3 Quiz -->
+            <div id="calc3-quiz" class="quiz-section hidden">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-primary">Calculus 3: Multivariable Calculus Quiz</h3>
+                        <div class="bg-gray-100 dark:bg-gray-700 px-4 py-2 rounded-lg">
+                            <span class="text-sm font-medium">Score: <span id="calc3-score">0/10</span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <!-- Question 1 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">1. What is $\frac{\partial}{\partial x}(x^2y + 3y^2)$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc3')">A) $2xy$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">B) $x^2 + 6y$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">C) $2xy + 6y$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">D) $2x + 3y^2$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> When taking partial derivatives with respect to x, treat y as constant: $\frac{\partial}{\partial x}(x^2y) = 2xy$ and $\frac{\partial}{\partial x}(3y^2) = 0$.
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">2. The gradient $\nabla f$ points in the direction of:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc3')">A) Steepest increase</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">B) Steepest decrease</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">C) No change</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">D) Perpendicular to level curves</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> The gradient vector $\nabla f$ always points in the direction of steepest increase of the function.
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">3. When converting to polar coordinates, $dA = dx \, dy$ becomes:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">A) $dr \, d\theta$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc3')">B) $r \, dr \, d\theta$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">C) $r^2 \, dr \, d\theta$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">D) $\frac{1}{r} \, dr \, d\theta$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> The Jacobian for polar coordinates is $r$, so $dA = dx \, dy$ becomes $r \, dr \, d\theta$.
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">4. The chain rule for $z = f(x,y)$ where $x = g(t)$ and $y = h(t)$ is:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">A) $\frac{dz}{dt} = \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y}$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc3')">B) $\frac{dz}{dt} = \frac{\partial f}{\partial x}\frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt}$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">C) $\frac{dz}{dt} = \frac{\partial f}{\partial x} \cdot \frac{\partial f}{\partial y}$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">D) $\frac{dz}{dt} = \frac{dx}{dt} + \frac{dy}{dt}$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> The multivariable chain rule: $\frac{dz}{dt} = \frac{\partial f}{\partial x}\frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt}$
+                            </div>
+                        </div>
+
+                        <!-- Question 5 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">5. What is $\frac{\partial}{\partial y}(x^3 + xy^2 + y^3)$?</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">A) $3x^2 + y^2$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc3')">B) $2xy + 3y^2$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">C) $x^3 + xy^2$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">D) $3x^2 + 2xy + 3y^2$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> $\frac{\partial}{\partial y}(x^3) = 0$, $\frac{\partial}{\partial y}(xy^2) = 2xy$, $\frac{\partial}{\partial y}(y^3) = 3y^2$
+                            </div>
+                        </div>
+
+                        <!-- Question 6 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">6. A double integral $\iint_R f(x,y) \, dA$ represents:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">A) The area of region R</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc3')">B) The volume under surface z = f(x,y)</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">C) The length of a curve</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">D) The slope at a point</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> A double integral gives the volume under the surface z = f(x,y) over the region R.
+                            </div>
+                        </div>
+
+                        <!-- Question 7 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">7. Critical points of $f(x,y)$ occur when:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">A) $f(x,y) = 0$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc3')">B) $\nabla f = 0$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">C) $\frac{\partial^2 f}{\partial x^2} = 0$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">D) $x = y$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> Critical points occur when the gradient is zero: $\nabla f = 0$, meaning $f_x = 0$ and $f_y = 0$.
+                            </div>
+                        </div>
+
+                        <!-- Question 8 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">8. In spherical coordinates, the volume element is:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">A) $dr \, d\theta \, d\phi$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">B) $r \, dr \, d\theta \, d\phi$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc3')">C) $r^2 \sin \phi \, dr \, d\theta \, d\phi$</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">D) $r^3 \, dr \, d\theta \, d\phi$</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> The Jacobian for spherical coordinates is $r^2 \sin \phi$, so $dV = r^2 \sin \phi \, dr \, d\theta \, d\phi$.
+                            </div>
+                        </div>
+
+                        <!-- Question 9 -->
+                        <div class="quiz-question border-b border-gray-200 dark:border-gray-600 pb-6">
+                            <p class="font-semibold mb-3 text-lg">9. The second partial derivative test uses the discriminant $D = f_{xx}f_{yy} - (f_{xy})^2$. If $D > 0$ and $f_{xx} > 0$, then the critical point is:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc3')">A) A local minimum</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">B) A local maximum</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">C) A saddle point</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">D) Inconclusive</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> When $D > 0$ and $f_{xx} > 0$, the function is concave up in all directions, indicating a local minimum.
+                            </div>
+                        </div>
+
+                        <!-- Question 10 -->
+                        <div class="quiz-question pb-6">
+                            <p class="font-semibold mb-3 text-lg">10. A level curve of $f(x,y) = c$ represents:</p>
+                            <div class="space-y-2">
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">A) Where the function has maximum value</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, true, 'calc3')">B) Points where the function has constant value c</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">C) Where the gradient is maximum</button>
+                                <button class="quiz-option w-full text-left p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-600 transition-colors" onclick="selectQuizAnswer(this, false, 'calc3')">D) Critical points of the function</button>
+                            </div>
+                            <div class="answer-explanation hidden mt-3 p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+                                <strong>Explanation:</strong> A level curve $f(x,y) = c$ shows all points where the function has the same constant value c.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-600">
+                        <button onclick="resetQuiz('calc3')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition-colors">
+                            Reset Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="section-content">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold text-primary mb-4">Learning Resources</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Additional tools and references to support your calculus journey.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-3xl mr-3">📚</span>
+                        Study Tips
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-primary mr-2">•</span>
+                            <span>Practice problems daily - consistency is key to mastering calculus</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-primary mr-2">•</span>
+                            <span>Understand concepts before memorizing formulas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-primary mr-2">•</span>
+                            <span>Draw graphs and visualize problems when possible</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-primary mr-2">•</span>
+                            <span>Work through examples step-by-step</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-primary mr-2">•</span>
+                            <span>Review algebra and trigonometry fundamentals</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-3xl mr-3">🔗</span>
+                        Quick Reference
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">Common Derivatives</h4>
+                            <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-lg text-sm space-y-1">
+                                <div>$\frac{d}{dx}[x^n] = nx^{n-1}$</div>
+                                <div>$\frac{d}{dx}[e^x] = e^x$</div>
+                                <div>$\frac{d}{dx}[\sin x] = \cos x$</div>
+                                <div>$\frac{d}{dx}[\cos x] = -\sin x$</div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">Common Integrals</h4>
+                            <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-lg text-sm space-y-1">
+                                <div>$\int x^n dx = \frac{x^{n+1}}{n+1} + C$</div>
+                                <div>$\int e^x dx = e^x + C$</div>
+                                <div>$\int \sin x dx = -\cos x + C$</div>
+                                <div>$\int \cos x dx = \sin x + C$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-16">
+        <div class="container mx-auto px-4 py-8 text-center">
+            <p class="text-gray-600 dark:text-gray-400">
+                © 2024 Calculus Tutorial. Master calculus step by step! 📊📈📐
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode setup
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Navigation and content management
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-gray-700');
+            });
+            
+            event.target.classList.add('bg-primary', 'text-white');
+            event.target.classList.remove('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-gray-700');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Update progress
+            updateProgress(sectionId);
+            
+            // Re-render MathJax for the new section
+            setTimeout(() => {
+                if (window.MathJax) {
+                    MathJax.typesetPromise([document.getElementById(sectionId)]).then(() => {
+                        console.log('MathJax rendered for section:', sectionId);
+                    });
+                }
+            }, 100);
+        }
+
+        function toggleTutorial(tutorialId) {
+            const tutorial = document.getElementById(tutorialId);
+            const icon = document.getElementById(tutorialId + '-icon');
+            
+            if (tutorial.classList.contains('expanded')) {
+                tutorial.classList.remove('expanded');
+                icon.classList.remove('rotate-180');
+            } else {
+                // Close all other tutorials first
+                document.querySelectorAll('.tutorial-content').forEach(content => {
+                    content.classList.remove('expanded');
+                });
+                document.querySelectorAll('[id$="-icon"]').forEach(iconEl => {
+                    iconEl.classList.remove('rotate-180');
+                });
+                
+                // Open this tutorial
+                tutorial.classList.add('expanded');
+                icon.classList.add('rotate-180');
+                
+                // Re-render MathJax for the opened tutorial
+                setTimeout(() => {
+                    if (window.MathJax) {
+                        MathJax.typesetPromise([tutorial]).then(() => {
+                            console.log('MathJax rendered for tutorial:', tutorialId);
+                        });
+                    }
+                }, 100);
+            }
+        }
+
+        function selectAnswer(button, isCorrect) {
+            const questionDiv = button.closest('.quiz-question');
+            const options = questionDiv.querySelectorAll('.quiz-option');
+            const explanation = questionDiv.querySelector('.answer-explanation');
+            
+            // Disable all options
+            options.forEach(option => {
+                option.disabled = true;
+                option.classList.remove('hover:bg-gray-100', 'dark:hover:bg-gray-500');
+            });
+            
+            // Color the selected answer
+            if (isCorrect) {
+                button.classList.add('correct');
+            } else {
+                button.classList.add('incorrect');
+                // Also highlight the correct answer
+                options.forEach(option => {
+                    if (option.onclick.toString().includes('true')) {
+                        option.classList.add('correct');
+                    }
+                });
+            }
+            
+            // Show explanation
+            explanation.classList.remove('hidden');
+        }
+
+        function updateProgress(currentSection) {
+            const sections = ['calc1', 'calc2', 'calc3', 'resources'];
+            const currentIndex = sections.indexOf(currentSection);
+            const progress = ((currentIndex + 1) / sections.length) * 100;
+            
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('progress-text').textContent = `Progress: ${Math.round(progress)}%`;
+        }
+
+        // Initialize progress
+        updateProgress('calc1');
+
+        // Quiz tracking
+        const quizScores = {
+            calc1: { correct: 0, total: 10 },
+            calc2: { correct: 0, total: 10 },
+            calc3: { correct: 0, total: 10 }
+        };
+
+        // Quiz navigation
+        function showQuiz(quizId) {
+            // Hide all quiz sections
+            document.querySelectorAll('.quiz-section').forEach(section => {
+                section.classList.remove('active');
+                section.classList.add('hidden');
+            });
+            
+            // Show selected quiz
+            document.getElementById(quizId).classList.remove('hidden');
+            document.getElementById(quizId).classList.add('active');
+            
+            // Update quiz navigation buttons
+            document.querySelectorAll('.quiz-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-gray-700');
+            });
+            
+            event.target.classList.add('bg-primary', 'text-white');
+            event.target.classList.remove('text-gray-600', 'dark:text-gray-300', 'hover:bg-gray-200', 'dark:hover:bg-gray-700');
+            
+            // Re-render MathJax for the quiz
+            setTimeout(() => {
+                if (window.MathJax) {
+                    MathJax.typesetPromise([document.getElementById(quizId)]);
+                }
+            }, 100);
+        }
+
+        // Fixed quiz answer selection
+        function selectQuizAnswer(button, isCorrect, quizType) {
+            const questionDiv = button.closest('.quiz-question');
+            const options = questionDiv.querySelectorAll('.quiz-option');
+            const explanation = questionDiv.querySelector('.answer-explanation');
+            
+            // Check if this question was already answered
+            if (options[0].disabled) return;
+            
+            // Disable all options
+            options.forEach(option => {
+                option.disabled = true;
+                option.classList.remove('hover:bg-gray-100', 'dark:hover:bg-gray-600');
+            });
+            
+            // Color the answers
+            if (isCorrect) {
+                button.classList.add('correct');
+                quizScores[quizType].correct++;
+            } else {
+                button.classList.add('incorrect');
+                // Highlight the correct answer in green
+                options.forEach(option => {
+                    const onclickStr = option.getAttribute('onclick') || '';
+                    if (onclickStr.includes('true')) {
+                        option.classList.add('correct');
+                    }
+                });
+            }
+            
+            // Show explanation
+            explanation.classList.remove('hidden');
+            
+            // Update score display
+            updateQuizScore(quizType);
+        }
+
+        function updateQuizScore(quizType) {
+            const scoreElement = document.getElementById(quizType + '-score');
+            const score = quizScores[quizType];
+            scoreElement.textContent = `${score.correct}/${score.total}`;
+        }
+
+        function resetQuiz(quizType) {
+            // Reset score
+            quizScores[quizType].correct = 0;
+            updateQuizScore(quizType);
+            
+            // Reset all questions in this quiz
+            const quizSection = document.getElementById(quizType + '-quiz');
+            const questions = quizSection.querySelectorAll('.quiz-question');
+            
+            questions.forEach(question => {
+                const options = question.querySelectorAll('.quiz-option');
+                const explanation = question.querySelector('.answer-explanation');
+                
+                // Re-enable options and remove styling
+                options.forEach(option => {
+                    option.disabled = false;
+                    option.classList.remove('correct', 'incorrect');
+                    option.classList.add('hover:bg-gray-100', 'dark:hover:bg-gray-600');
+                });
+                
+                // Hide explanation
+                explanation.classList.add('hidden');
+            });
+        }
+
+        // Initialize MathJax rendering when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait for MathJax to load
+            function waitForMathJax() {
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    MathJax.typesetPromise().then(() => {
+                        console.log('Initial MathJax rendering complete');
+                    }).catch((err) => {
+                        console.error('MathJax rendering error:', err);
+                    });
+                } else {
+                    setTimeout(waitForMathJax, 100);
+                }
+            }
+            waitForMathJax();
+        });
+    </script>
+</body>
+</html>
